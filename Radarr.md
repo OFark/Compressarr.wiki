@@ -8,4 +8,6 @@ Save your filter and then you can use it to build a job.
 
 Clicking the (i) icon will fetch FFprobe information about that movie, but you cannot filter on that as it can take way too long to probe every video.
 
+Clicking the Time icon will give you a history of the work done on the source file. You can use this to compare results.
+
 Refresh, at the top, will clear the existing knowledge of movies and refresh that info from Radarr again.
