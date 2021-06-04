@@ -15,7 +15,10 @@ When calculating the arguments required for FFmpeg; Compressarr needs to know wh
 You can preview the command that will be run by FFmpeg after a Job has been initialised; clicking the (i) icon next to the file name, in the job, will expose information about the FFmpeg process to be, or has been, run. If you insert the names of the files you can copy and paste this argument string right into the command line and you'll see FFmpeg do its thing, or not if your debugging an issue and need more info.
 
 ### Sample length for calculating best profile values
-When auto calculating the preset options to use, this determines the length of the video to sample. It always skips the first minute then takes a sample. Longer sample times will give more accurate results. However, this will increase speculation time. 2 minutes is where I found a good balance, anything less than that can result in all options giving the same file size. 
+When auto calculating the preset options to use, this determines the length of the video to sample. A sample is taken from 25%, 50%, and 75% waypoints in the video, joined together and then used as one sample. Longer sample times will give more accurate results. However, this will increase speculation time. 2 minutes is where I found a good balance, anything less than that can result in all options giving the same file size. 
+
+### Calculation Type
+When auto calculating you can choose two different types of auto calculation. "Best Guess" is a system whereby the highest SSIM value is picked with a compression estimate below 100%. "First Past The Post" is the lowest estimated compression that occurs on or after the Minimum SSIM, this falls back to "Best Guess" if no sample reaches the minimum SSIM.
 
 ### Log level
 Kinda obvious, this uses Microsoft [log levels](https://docs.microsoft.com/en-us/dotnet/core/extensions/logging?tabs=command-line) to determine what to report in the logs. If you look in the appsettings.json file in the config directory of the app you can specify console and file logging options separately. 
