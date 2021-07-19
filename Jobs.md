@@ -22,30 +22,58 @@ As with everything FFmpeg, the best options are subjective. SSIM is a logarithmi
 #### Sample length
 This is the length of the sample, in seconds, that's used to determine the encoding parameters. The longer the value the longer it takes to find the right settings, but also the more accurate it will be. 
 
+### Post Processing
+### Always calculate SSIM after encoding
+If you choose to Auto Import a video and require a minimum SSIM to do so; SSIM will be calculated. What this option does is forces the process to calculate SSIM every time a video is successfully encoded. This allows you to check the visual quality of the output files, without having to import them.
+
 ### Auto Import
 This option tells Radarr/Sonarr that there's a new file for a specific Movie/TV Episode - please import it. Just like a manual import, in fact, it's exactly like doing a manual import, only we've automated it. So anything Radarr/Sonarr normally does, i.e. reject it or move old files to a folder it will still do.
 
 Minimum SSIM is, in layman's terms; The resultant video must look this percentage like the original. It's never going to be 100%, if it was the file size would be massive, that's just the way re-encoding video works. There's always lost data at the same bit rate. 
 
-Maximum Compression is, in pretty much the same way as SSIM is for likeness, for the compression ratio of the resultant file
+Maximum Compression says the output file must be at least this much smaller than the original to import.
 
-So ideally you'd want the result to be as close to the original video as possible, and be smaller than the original. So 95% and 100%, respectively, is a good example.
+Bear in mind that Radarr and Sonarr have the final say, they can reject the file if it isn't deemed a valid upgrade to the existing video. 
 
+So ideally you'd want the result to be as close to the original video as possible, and be smaller than the original. So 98% and 100%, respectively, is a good example.
+
+#### Save
 Once the job has been saved it will check that it has all the permissions to complete the task and can find all the files. 
 
-Once that's done, it'll initialise the job. This is an integral part of the whole process and sets up the foundation for everything that happens after that. You can trigger an initialisation by clicking the orange sync icon in the top right. Also, it will initialise whenever it's finished or errored as a next step.
+## A Job
+Once configured, Compressarr will initialise the job. This is an integral part of the whole process and sets up the foundation for everything that happens after that. You can trigger an initialisation by clicking the orange sync icon in the top right. Also, it will initialise whenever it's finished or errored as a next step.
 
 On the initialised screen you can see all the files that it's going to process as well as an (i) icon to get more information. A big button (more on that in a bit) and a log. The log will give you colour coded messages about what's going on, but each video has an (i) icon that will give you more information about the specifics of that particular encoding task.
 
-#### The big button
-The big button basically advances the job to the next stage, be that start encoding, stop encoding (Cancel), or re-initialise. It will also tell you what's currently going on. This is replicated in an info chip in the compressed job view. 
+### Workload
+Under workload you'll see all the files Radarr/Sonarr have provided to be processed, plus some additional columns, most of which are from FFmpeg, to identify what's going on. 
+* (i): brings up more information and controls for the file
+* Name: The filename of the video to be encoded
+* Percent: The percentage of completion of the current job on that file.
+* ETA: Estimated Time of the completion of the current job.
+* Frame: The current frame FFmpeg is working on.
+* FPS: The frames per second FFmpeg is completing.
+* Q: This is a quality metric, not sure what the values represent, it's an output from FFmpeg.
+* Size: The current size of the output file. 
+* Time: The current timestamp in the video being worked on.
+* Length: The overall length of the source video.
+* Bitrate: The current bit rate assigned to the output file at this point or on average depending on FFmpeg parameters.
+* Speed: How the FPS compares to the frames per second of the original video.
+* Finished: If the job has finished, successfully or in error.
+* Imported: Will only show up if auto-import is enabled and identifies if the file was successfully imported or not.
+* SSIM: The calculated Structural SImilarity Metric of the output file.
+* Compression: The final output file size versus the original. 
 
-## When a Job is running
-One of the work items will get a spinner next to it, and one or more of the following things will appear/happen:
-* If Auto calculation is required you will see a set of tables showing the working out of the right option
-* You'll see FFmpeg results appearing in the column next to the name of the active job, this will happen once for encoding and once again for SSIM check if required.
-* Any errors will be briefly summarized in the log window and should be shown as a red cross in the Finished column. There are occasions, that I have yet to identify when the finished column will get a red cross in it but everything went fine. 
-* If you click the (i) you'll get to see the command passed to FFmpeg.
+#### (i)
+Under the more information button (i) you'll see the following sections, you can manually walk a file through the whole process, step-by-step:
+* Analyse: This is the first step, and it gathers the required info from FFProbe.
+* Arguments: This calculates the arguments that are required for FFmpeg to encode the video based on your options. This will also get the media information if the first step is skipped.
+* Encode: This runs FFmpeg, with the appropriate arguments, on the file. 
+* Import: This imports the output file into either Radarr or Sonarr.
+* Log: Displays a more detailed log about what happened with that file.
+
+### The big button
+The big button basically advances the job to the next stage, be that start encoding, stop encoding (Cancel), or re-initialise. It will also tell you what's currently going on. This is replicated in an info chip in the compressed job view. 
 
 Only one job can be run at a time, but if you start a second one it will wait until the first one has finished and then start itself, and it'll show "Waiting".
 
