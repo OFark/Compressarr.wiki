@@ -23,12 +23,12 @@ On some of the Additional codec based options you may see a calculator symbol, t
 So these options should read as the logic is implemented. So you might say: When the Codec isn't AAC then Encode to AAC. But there must be backup logic to this, otherwise if the codec IS AAC, what does it do then? Well, you probably want to copy the stream, this needs specifying. 
 A good example of this is:
 * When Codec isn't AAC and When Language is Eng Then Encode AAC 64k
-* When Codec is AA and Language is Eng Then Copy
+* When Codec is AAC and Language is Eng Then Copy
 * When Any Delete Unless Only
 
 Rules are run in order and are final so once a rule matches the next rule doesn't run, so there must always be a "When Any" rule at the end to catch streams that don't match anything else. 
 
-To summarise this rule set: If the audio stream is not AAC and in English, we're going to encode it to AAC, otherwise if it is in AAC and English we're going to copy it as is. Otherwise, we're going to ignore the stream unless it's the last stream and no other streams have been enabled. This is useful for videos with no native languages.
+To summarise this ruleset: If the audio stream is not AAC and in English, we're going to encode it to AAC, otherwise if it is in AAC and English we're going to copy it as is. Otherwise, we're going to ignore the stream unless it's the last stream and no other streams have been enabled. This is useful for videos with no native languages.
 
 There is also the option to clone an audio stream, this copies the source stream to the destination twice and encodes one of them, thus keeping an original.
 
