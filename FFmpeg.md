@@ -34,6 +34,16 @@ There is also the option to clone an audio stream, this copies the source stream
 
 A note on "Delete": We don't delete anything it just isn't mapped to the output video file. 
 
+## Other:
+
+### Copy - something
+* Attachments - Often fonts used in subtitles, sometimes screenshots.
+* Data - Not sure, for streaming data alongside a video.
+* Metadata - Title of streams, languages, source information, etc. 
+* Subtitles - Well, the subtitles.
+
+Be sure about the source files, FFmpeg cannot encode text subtitles to bitmap or visa versa. If you are going to choose a subtitle encoder make sure all your source files can be encoded. Otherwise, just leave it on copy. 
+
 ### Additional Arguments
 Here you can put in your own FFmpeg arguments that will get added to just after the video encoder is specified and the additional codec options are added. 
 
